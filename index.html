@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional Portfolio of Satyam Mishra - B.Tech in CSE, S&AI Open Source Contributor, Quantitative Researcher">
+  <title>Satyam Mishra | Technical Portfolio</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --text: #1f2937;
+      --text-muted: #4b5563;
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --border-accent: #cbd5e1;
+      --tag-bg: #eff6ff;
+      --tag-text: #1d4ed8;
+      --code-bg: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg-alt);
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2.25rem;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    header .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    a {
+      color: var(--primary-light);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Skills styling */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .skill-category {
+      background: var(--bg-alt);
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .skill-category h3 {
+      margin-top: 0;
+      font-size: 1rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .skill-list {
+      list-style-type: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .skill-item {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      border: 1px solid #bfdbfe;
+    }
+
+    .skill-item a {
+      color: var(--tag-text);
+      font-weight: 500;
+    }
+
+    /* Table styling for PRs */
+    .table-responsive {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--bg-alt);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafbfc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      font-size: 0.8rem;
+      font-family: monospace;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #334155;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    /* Project Cards */
+    .project-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .project-card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .project-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .project-meta strong {
+      color: var(--text);
+    }
+
+    .project-section-title {
+      font-weight: 600;
+      color: var(--text);
+      margin-top: 0.75rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Education & Achievements */
+    .edu-item, .achievement-item {
+      padding: 1rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .meta-date {
+      float: right;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Contact Links */
+    .contact-list {
+      list-style-type: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-item {
+      background: var(--bg-alt);
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+      padding-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <h1>Satyam Mishra</h1>
+      <div class="subtitle">Undergraduate Student in Computer Science & Engineering | Quantitative Systems & AI</div>
+    </header>
+
+    <!-- SECTION 1: ABOUT ME -->
+    <section id="about-me">
+      <h2>1. About Me</h2>
+      <p>
+        I am a first-year undergraduate student pursuing a B.Tech in Computer Science and Engineering at Newton School of Technology Pune. My core areas of technical focus lie in Artificial Intelligence, Machine Learning, and high-performance algorithmic problem solving. With an active pursuit of competitive programming toward ICPC qualification, my primary professional objective is to secure quantitative research and machine learning roles, specifically targeting positions such as a quantitative research consultant at WorldQuant. I am actively developing scalable intelligent systems and applying rigorous mathematical foundations to data-driven algorithmic challenges.
+      </p>
+    </section>
+
+    <!-- SECTION 2: SKILLS -->
+    <section id="skills">
+      <h2>2. Skills</h2>
+      <p>All listed technical competencies are categorized and substantiate directly through verified pull requests and engineering implementations across course projects:</p>
+      
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Programming Languages</h3>
+          <ul class="skill-list">
+            <li class="skill-item">
+              <strong>Python:</strong> Applied in algorithm design, headless dependency injection, and statistical regression 
+              (<a href="https://github.com/S-AI-Projects/materials/pull/108" target="_blank" rel="noopener noreferrer">PR #108: Hangman Engine</a>, 
+               <a href="https://github.com/S-AI-Projects/materials/pull/109" target="_blank" rel="noopener noreferrer">PR #109: File Traversal</a>, 
+               <a href="https://github.com/S-AI-Projects/materials/pull/106" target="_blank" rel="noopener noreferrer">PR #106: OLS Plotting</a>)
+            </li>
+          </ul>
+        </div>
+
+        <div class="skill-category">
+          <h3>Developer Tools &amp; Platforms</h3>
+          <ul class="skill-list">
+            <li class="skill-item">
+              <strong>Git &amp; GitHub:</strong> Applied in branch isolation, pull request workflows, code review compliance, and regression tracking 
+              (<a href="https://github.com/S-AI-Projects/materials/pulls?q=is%3Apr+author%3Asatyammishra0874-a11y" target="_blank" rel="noopener noreferrer">Verified Course PR Submissions</a>)
+            </li>
+            <li class="skill-item">
+              <strong>Linux:</strong> Applied in headless test automation, command-line profiling runners, and filesystem traversal 
+              (<a href="https://github.com/S-AI-Projects/materials/pull/108" target="_blank" rel="noopener noreferrer">PR #108 CLI Profiler</a>, 
+               <a href="https://github.com/S-AI-Projects/materials/pull/104" target="_blank" rel="noopener noreferrer">PR #104 Network Isolation</a>)
+            </li>
+            <li class="skill-item">
+              <strong>Docker:</strong> Applied in reproducible containerized runtime environments and isolated automated test suites
+              (<a href="https://github.com/S-AI-Projects/materials/pull/108" target="_blank" rel="noopener noreferrer">PR #108 Test Environment</a>)
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS -->
+    <section id="sai-contributions">
+      <h2>3. S&amp;AI Open-Source Contributions</h2>
+      <p>
+        <strong>Repository:</strong> 
+        <a href="https://github.com/S-AI-Projects/materials" target="_blank" rel="noopener noreferrer">https://github.com/S-AI-Projects/materials</a><br>
+        <strong>GitHub Account:</strong> 
+        <a href="https://github.com/satyammishra0874-a11y" target="_blank" rel="noopener noreferrer">satyammishra0874-a11y</a> (Author of all submitted pull requests below)
+      </p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 12%;">Task ID</th>
+              <th style="width: 20%;">Pull Request</th>
+              <th style="width: 34%;">Description of Code Modifications</th>
+              <th style="width: 34%;">Technical Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge">R32-T041</span></td>
+              <td><a href="https://github.com/S-AI-Projects/materials/pull/90" target="_blank" rel="noopener noreferrer">PR #90: Lock down contract of split_list</a></td>
+              <td>Added explicit contract docstrings specifying preconditions, domain boundaries, and fixture anchors; implemented native test suite in <code>test_chunks.py</code> and automated check runner in <code>work/R32-T041/check.py</code>.</td>
+              <td>Locks down input/output contracts for list chunking, guaranteeing input non-mutation and deterministic handling of empty and boundary inputs.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">R32-T042</span></td>
+              <td><a href="https://github.com/S-AI-Projects/materials/pull/101" target="_blank" rel="noopener noreferrer">PR #101: Define supported boundaries of circular imports</a></td>
+              <td>Documented supported domains and circular dependency preconditions in <code>broken/main.py</code>; constructed native test suite in <code>test_main.py</code> isolating <code>ImportError</code> boundaries and verified with <code>work/R32-T042/check.py</code>.</td>
+              <td>Establishes rigorous domain boundaries and isolates circular dependency failures cleanly to prevent runtime execution crashes.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">R32-T043</span></td>
+              <td><a href="https://github.com/S-AI-Projects/materials/pull/102" target="_blank" rel="noopener noreferrer">PR #102: Cross-check formatted output</a></td>
+              <td>Cross-checked string and numerical formatting in <code>format.py</code> against an independent oracle implementation across 25 deterministic domain inputs; added native test suite in <code>test_format.py</code>.</td>
+              <td>Ensures string formatting, numeric alignment, precision rounding, and type coercion strictly follow specification through dual-run reference verification.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">R32-T044</span></td>
+              <td><a href="https://github.com/S-AI-Projects/materials/pull/103" target="_blank" rel="noopener noreferrer">PR #103: Test invariant of main (make_assets.py)</a></td>
+              <td>Implemented property-based invariant checks in <code>test_make_assets.py</code> asserting RGB color channels remain strictly clamped in [0, 255] and generated asset geometries satisfy strict size bounds; verified via <code>work/R32-T044/check.py</code>.</td>
+              <td>Guarantees graphical asset rendering invariants, preventing integer buffer overflows and visual distortion from out-of-bound color channels.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">R32-T045</span></td>
+              <td><a href="https://github.com/S-AI-Projects/materials/pull/104" target="_blank" rel="noopener noreferrer">PR #104: Make verification repeatable for create_oauth_link</a></td>
+              <td>Introduced a dependency injection seam to <code>create_oauth_link</code> in <code>github.py</code> for mockable parameter and session injection; built regression test suite in <code>test_github.py</code> and automated check runner in <code>work/R32-T045/check.py</code>.</td>
+              <td>Eliminates external network and live credential dependencies, enabling deterministic, hermetic, and offline regression testing of OAuth URL construction.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">R32-T046</span></td>
+              <td><a href="https://github.com/S-AI-Projects/materials/pull/105" target="_blank" rel="noopener noreferrer">PR #105: Simplify responsibility in bubble (snake.py)</a></td>
+              <td>Refactored speech bubble boundary calculation and formatting in <code>snake.py</code> by decomposing border width and upper/lower string variables; added test suite in <code>test_snake.py</code> and verification runner in <code>work/R32-T046/check.py</code>.</td>
+              <td>Adheres to Single Responsibility Principle (SRP) by decoupling formatting calculations from message output rendering, enhancing code readability and maintainability.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">R32-T047</span></td>
+              <td><a href="https://github.com/S-AI-Projects/materials/pull/106" target="_blank" rel="noopener noreferrer">PR #106: Publish runnable example for plot_xy.py</a></td>
+              <td>Published runnable worked docstring examples and executable regression tests for <code>main</code> and Ordinary Least Squares (OLS) regression line calculation in <code>plot_xy.py</code>; added test suite in <code>test_plot_xy.py</code>.</td>
+              <td>Provides clear, executable mathematical documentation and regression safety for bivariate summary deviations and OLS regression computations.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">R32-T048</span></td>
+              <td><a href="https://github.com/S-AI-Projects/materials/pull/107" target="_blank" rel="noopener noreferrer">PR #107: Cover failure behavior of pandas iterate over rows</a></td>
+              <td>Covered empty dataset handling and failure boundaries in <code>products.py</code>, ensuring missing mandatory attributes reliably raise <code>AttributeError</code> without caller state corruption; added test suite in <code>test_products.py</code>.</td>
+              <td>Ensures robust failure containment and clean error surfacing when traversing malformed or incomplete tabular datasets in data pipelines.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">R32-T049</span></td>
+              <td><a href="https://github.com/S-AI-Projects/materials/pull/108" target="_blank" rel="noopener noreferrer">PR #108: Measure work done by Hangman</a></td>
+              <td>Decoupled the Hangman game engine in <code>hangman.py</code> from GUI loops using <code>MockWindow</code>/<code>MockCanvas</code> dependency injection; added complexity contracts and built empirical scaling runner in <code>work/R32-T049/check.py</code>.</td>
+              <td>Isolates core algorithmic state progression from UI presentation subsystems, allowing headless testing and empirical benchmark profiling across variable inputs.</td>
+            </tr>
+            <tr>
+              <td><span class="badge">R32-T050</span></td>
+              <td><a href="https://github.com/S-AI-Projects/materials/pull/109" target="_blank" rel="noopener noreferrer">PR #109: Strengthen tests of python get all files</a></td>
+              <td>Encapsulated filtering in <code>filter_skip_dirs</code> using set-disjoint checks; added comprehensive native unit tests in <code>test_examples.py</code> and implemented mutation testing in <code>work/R32-T050/check.py</code> catching shallow path matching bugs.</td>
+              <td>Prevents directory traversal leaks of sensitive or cache directories by enforcing path set disjointness over shallow name matching, verified via mutation testing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PROJECTS -->
+    <section id="projects">
+      <h2>4. Projects</h2>
+
+      <!-- Project 1 -->
+      <div class="project-card">
+        <h3>Project 1: Headless Architecture &amp; Algorithmic Scalability Profiler</h3>
+        <div class="project-meta">
+          <strong>Repository / PR Link:</strong> 
+          <a href="https://github.com/S-AI-Projects/materials/pull/108" target="_blank" rel="noopener noreferrer">https://github.com/S-AI-Projects/materials/pull/108</a><br>
+          <strong>Tech Stack:</strong> Python 3, PySimpleGUI, Tkinter, Unit Testing Framework, Benchmarking &amp; Time Profiling
+        </div>
+
+        <div class="project-section-title">Problem Statement</div>
+        <p>
+          Desktop graphical applications frequently couple game-state transitions with synchronous GUI event loops and window drawing routines (e.g., PySimpleGUI / Tkinter). This coupling prevents automated continuous integration testing, blocks headless test execution, and obstructs empirical algorithmic complexity profiling on target execution logic.
+        </p>
+
+        <div class="project-section-title">Solution Architecture</div>
+        <p>
+          Architected a decoupled software design introducing a dependency injection seam into the <code>Hangman</code> engine. Abstracted visual canvas operations behind headless test doubles (<code>MockWindow</code>, <code>MockCanvas</code>), isolating the pure core algorithmic state progression from graphical window rendering. Built an automated empirical profiling harness that measures algorithmic scaling over input word sizes (N = 1, 7, 20) across 5 deterministic iterations, statistically extracting median and range execution times while maintaining strict correctness assertions outside timed intervals to verify O(N) linear time complexity bounds.
+        </p>
+
+        <div class="project-section-title">Individual Contribution</div>
+        <p>
+          Sole contributor for the architectural refactoring, dependency injection design, headless mock implementations, native unit test suite (covering boundary and ordinary inputs), and the automated empirical scaling runner.
+        </p>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card">
+        <h3>Project 2: Set-Theoretic File System Traversal &amp; Mutation Testing Framework</h3>
+        <div class="project-meta">
+          <strong>Repository / PR Link:</strong> 
+          <a href="https://github.com/S-AI-Projects/materials/pull/109" target="_blank" rel="noopener noreferrer">https://github.com/S-AI-Projects/materials/pull/109</a><br>
+          <strong>Tech Stack:</strong> Python 3, Pathlib, AST &amp; Mutation Testing Framework, Unittest
+        </div>
+
+        <div class="project-section-title">Problem Statement</div>
+        <p>
+          Standard recursive file tree traversal implementations commonly suffer from shallow basename checks (e.g., evaluating <code>item.name not in skip_dirs</code>). This shallow filtering leaks nested temporary or restricted directories (such as <code>Desktop/temp/cache.tmp</code>) into production file streams, risking data pollution, security boundary violations, or unexpected processing errors.
+        </p>
+
+        <div class="project-section-title">Solution Architecture</div>
+        <p>
+          Engineered an encapsulated directory traversal component using set-theoretic path disjointness (<code>set(item.parts).isdisjoint(skip_set)</code>), guaranteeing that any nested child path belonging to an excluded directory is immediately pruned. To mathematically validate the test suite's efficacy, authored an automated mutation testing verification runner (<code>work/R32-T050/check.py</code>) that systematically injects plausible one-line regression defects into boundary conditions, proving that the regression test suite reliably catches nested path leakage and enforces output shape and immutability invariants.
+        </p>
+
+        <div class="project-section-title">Individual Contribution</div>
+        <p>
+          Sole contributor responsible for designing the set-disjoint filtering logic in <code>filter_skip_dirs</code>, creating the comprehensive native unit test suite in <code>test_examples.py</code>, and developing the automated mutation verification runner.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 5: EDUCATION AND ACHIEVEMENTS -->
+    <section id="education-achievements">
+      <h2>5. Education and Achievements</h2>
+
+      <h3>Academic Background</h3>
+      <div class="edu-item">
+        <span class="meta-date">Expected Graduation: August 2030</span>
+        <strong>Bachelor of Technology (B.Tech) in Computer Science and Engineering</strong><br>
+        <span>Newton School of Technology Pune (Ajeenkya DY Patil University)</span><br>
+        <small style="color: var(--text-muted);">Current Academic Standing: 1st Year Undergraduate</small>
+      </div>
+
+      <h3>Verified Accomplishments</h3>
+      <div class="achievement-item">
+        <span class="meta-date">2026</span>
+        <strong>Gold Level — WorldQuant Challenge® (WorldQuant BRAIN)</strong><br>
+        <span>Awarded Certificate of Accomplishment for reaching Gold Level in quantitative research and mathematical financial modeling, authorized and presented by Nitish Maini, Chief Strategy Officer of WorldQuant.</span><br>
+        <strong>Verification Link:</strong> 
+        <a href="https://platform.worldquantbrain.com/profile/public/SM67390" target="_blank" rel="noopener noreferrer">https://platform.worldquantbrain.com/profile/public/SM67390</a>
+      </div>
+
+      <div class="achievement-item">
+        <span class="meta-date">October 24–25, 2026</span>
+        <strong>Hacktoberfest 2026 Open-Source Contributor &amp; Participant</strong><br>
+        <span>Awarded Certificate of Achievement for open-source contributions during Hacktoberfest 2026, presented by Newton School of Technology &amp; Major League Hacking (MLH).</span><br>
+        <strong>Verification Profile:</strong> 
+        <a href="https://github.com/satyammishra0874-a11y" target="_blank" rel="noopener noreferrer">https://github.com/satyammishra0874-a11y</a>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CONTACT -->
+    <section id="contact">
+      <h2>6. Contact</h2>
+      <p>Feel free to reach out via professional email or connect on LinkedIn and GitHub:</p>
+      
+      <ul class="contact-list">
+        <li class="contact-item">
+          <strong>Professional Email</strong>
+          <a href="mailto:satyammishra0874@gmail.com">satyammishra0874@gmail.com</a>
+        </li>
+        <li class="contact-item">
+          <strong>GitHub Profile</strong>
+          <a href="https://github.com/satyammishra0874-a11y" target="_blank" rel="noopener noreferrer">github.com/satyammishra0874-a11y</a>
+        </li>
+        <li class="contact-item">
+          <strong>LinkedIn Profile</strong>
+          <a href="https://www.linkedin.com/in/satyam-mishra-190480453/" target="_blank" rel="noopener noreferrer">linkedin.com/in/satyam-mishra-190480453</a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Satyam Mishra. All contributions, projects, and credentials publicly verifiable.</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
